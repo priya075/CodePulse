@@ -1,0 +1,25 @@
+<div class="container">
+    <h1 class="mt-4">Add Category</h1>
+    <form [formGroup]="addCategoryFormsModule" (ngSubmit)="onSubmit()">
+
+        <label class="form-label mt-4">Name</label>
+        <input type="text" class="form-control" formControlName="name" >
+        @if(nameFormControl.touched && nameFormControl.hasError("required")){
+            <p class="text-danger small">Name is required</p>
+        }
+        @if(nameFormControl.touched && nameFormControl.hasError("maxlength")){
+            <p class="text-danger small">Length can not be exceeded above 100 characters</p>
+        }
+
+        <label class="form-label mt-4">URL Handle</label>
+        <input type="text" class="form-control" formControlName="urlHandle">
+        @if(urlHandleFormControl.touched && urlHandleFormControl.hasError("required")){
+            <p class="text-danger small">Url Handle is required</p>
+        }
+        @if(urlHandleFormControl.touched && urlHandleFormControl.hasError("maxlength")){
+            <p class="text-danger small">Length can not be exceeded above 200 characters</p>
+        }
+
+        <button type="submit" class="btn btn-success mt-4" [disabled]="addCategoryFormsModule.valid === false">Save</button>
+    </form>
+</div>
